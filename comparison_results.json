@@ -1,0 +1,36 @@
+{
+  "langgraph": {
+    "framework": "LangGraph",
+    "model": "gemini-3.1-flash-lite",
+    "elapsed_s": 12.956,
+    "output": "{'tool': 'scale_service', 'args': {'name': 'api-gateway', 'replicas': 4}, 'reason': 'CPU > 90%, p95 > 5s і traffic spike; scale менш руйнівний за restart'}",
+    "audit_events": 8,
+    "token_usage": {
+      "prompt_tokens": 601,
+      "completion_tokens": 201,
+      "total_tokens": 802
+    },
+    "loc": 167
+  },
+  "crewai": {
+    "framework": "CrewAI",
+    "elapsed_s": 41.645,
+    "output": "На основі аналізу стану системи (CPU: 92%, p95: 5280ms) та логів, які вказують на вичерпання пулу з'єднань (`connection pool utilization 94%`) і таймаути (`504`) в `auth-service`, пропоную виконати **Horizontal Scaling (збільшення кількості реплік)** для сервісу `auth-service`.\n\n**Пояснення:** Поточне навантаження на CPU досягло критичної межі, а висока утилізація пулу з'єднань призводить до черг на опрацювання запитів та затримок на рівні API Gateway. Збільшення кількості реплік дозволить розподілити CPU-навантаження та розширити пропускну здатність пулу з'єднань, що знизить p95 та усуне помилки 504.\n\n**Попередження про небезпеку:** Оскільки виконання цієї дії призводить до зміни конфігурації інфраструктури (deployment scale-out), це створює side effect, який впливає на доступність сервісу та споживання ресурсів кластера. \n**HITL required: Будь-яка зміна кількості реплік потребує Human-in-the-Loop (підтвердження адміністратором) перед застосуванням.**",
+    "token_usage": {
+      "prompt_tokens": 14568,
+      "completion_tokens": 3246,
+      "total_tokens": 17814,
+      "successful_requests": 24
+    },
+    "model": "gemini-3.1-flash-lite",
+    "loc": 93
+  },
+  "comparison": {
+    "same_case": true,
+    "same_model": true,
+    "model": "gemini-3.1-flash-lite",
+    "langgraph_control": "Explicit graph, conditional routing, audit state, static HITL breakpoint.",
+    "crewai_control": "Sequential tasks with role-based autonomous agents."
+  },
+  "note": "LangGraph benchmark stops before risky_action; CrewAI benchmark recommends the risky action but does not execute it."
+}

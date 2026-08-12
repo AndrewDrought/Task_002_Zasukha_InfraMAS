@@ -1,0 +1,24 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.4, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\�����\OneDrive\������� ���\��\agentic AI\HW2_finance_plan_execute\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\�����\OneDrive\������� ���\��\agentic AI\Task_002_Zasukha_InfraMAS
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.14.2, langsmith-0.10.17
+collecting ... collected 13 items
+
+tests/test_guardrails.py::test_injection_detection PASSED                [  7%]
+tests/test_guardrails.py::test_normal_input_not_detected PASSED          [ 15%]
+tests/test_guardrails.py::test_log_analyzer_cannot_restart PASSED        [ 23%]
+tests/test_guardrails.py::test_action_agent_can_scale PASSED             [ 30%]
+tests/test_guardrails.py::test_scale_argument_range PASSED               [ 38%]
+tests/test_guardrails.py::test_tool_guardrail_blocks_privilege_escalation PASSED [ 46%]
+tests/test_guardrails.py::test_pii_redaction PASSED                      [ 53%]
+tests/test_mcp_tools.py::test_check_service_ok PASSED                    [ 61%]
+tests/test_mcp_tools.py::test_search_logs_last_10_minutes PASSED         [ 69%]
+tests/test_mcp_tools.py::test_scale_service_validation_rejects_100 PASSED [ 76%]
+tests/test_mcp_tools.py::test_restart_unknown_service_error PASSED       [ 84%]
+tests/test_structure.py::test_minimum_three_specialist_roles PASSED      [ 92%]
+tests/test_structure.py::test_coordinator_has_no_risky_tools PASSED      [100%]
+
+============================= 13 passed in 0.07s ==============================
